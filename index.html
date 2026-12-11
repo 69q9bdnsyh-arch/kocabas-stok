@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kocabaş Kuyumculuk · Stok ve Satış</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Yön: dükkân tezgâhı için sade iş ekranı — krem zemin, şampanya altın tek vurgu, yoğun tablolar. */
+  :root{
+    --bg:#F7F4EE; --panel:#FFFDF9; --line:#E4DCCD; --text:#1F1B16; --muted:#6B6155;
+    --gold:#8A6A2F; --gold-soft:#F1E7D3; --up:#2F7A4B; --down:#A63A2E;
+    --sp-4:4px; --sp-8:8px; --sp-12:12px; --sp-16:16px; --sp-24:24px; --sp-32:32px; --sp-48:48px;
+    --fs-12:12px; --fs-14:14px; --fs-16:16px; --fs-20:20px; --fs-24:24px; --fs-32:32px;
+    --r:6px; --r-full:999px;
+    --serif:"Bodoni Moda", Didot, Georgia, serif;
+    --sans:"Instrument Sans", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);font:400 var(--fs-16)/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+  h1,h2{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:.01em}
+  h2{font-size:var(--fs-24)}
+  button,input,select{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .muted{color:var(--muted)}
+  .small{font-size:var(--fs-14)}
+  [hidden]{display:none!important}
+
+  /* Giriş */
+  .login{min-height:100vh;display:grid;place-items:center;padding:var(--sp-24)}
+  .login form{width:100%;max-width:360px}
+  .login h1{font-size:var(--fs-32);line-height:1.1}
+  .login p{margin:var(--sp-8) 0 var(--sp-32)}
+
+  /* Form öğeleri */
+  .field{display:flex;flex-direction:column;gap:var(--sp-4);margin-bottom:var(--sp-16)}
+  .field label{font-size:var(--fs-14);font-weight:500;color:var(--muted)}
+  .field label .req{color:var(--down)}
+  input,select{min-height:44px;padding:var(--sp-8) var(--sp-12);border:1px solid var(--line);border-radius:var(--r);background:var(--panel);width:100%}
+  input:focus,select:focus{border-color:var(--gold)}
+  .err{color:var(--down);font-size:var(--fs-14);min-height:21px}
+  .btn{min-height:44px;padding:0 var(--sp-16);border-radius:var(--r);border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:500;transition:background .15s ease-out,border-color .15s ease-out}
+  .btn:hover{border-color:var(--gold)}
+  .btn.main{background:var(--gold);border-color:var(--gold);color:#fff}
+  .btn.main:hover{background:#755925}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .link{background:none;border:0;padding:var(--sp-8);min-height:44px;cursor:pointer;color:var(--gold);font-weight:500}
+  .link.danger{color:var(--down)}
+
+  /* Üst kısım */
+  header{background:var(--panel);border-bottom:1px solid var(--line)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-16);padding:var(--sp-12) var(--sp-24);max-width:1280px;margin:0 auto}
+  .brand{font-family:var(--serif);font-size:var(--fs-20)}
+  .brand span{font-family:var(--sans);font-size:var(--fs-14);color:var(--muted);margin-left:var(--sp-8)}
+  .rates{display:flex;gap:var(--sp-24);overflow-x:auto;padding:var(--sp-8) var(--sp-24) var(--sp-12);max-width:1280px;margin:0 auto;scrollbar-width:none}
+  .rate{display:flex;flex-direction:column;min-width:max-content}
+  .rate small{font-size:var(--fs-12);color:var(--muted)}
+  .rate b{font-weight:600;font-variant-numeric:tabular-nums;transition:color .25s ease-out}
+  .rate b.up{color:var(--up)} .rate b.down{color:var(--down)}
+  .live{display:inline-flex;align-items:center;gap:var(--sp-4);font-size:var(--fs-12);color:var(--muted)}
+  .live i{width:8px;height:8px;border-radius:var(--r-full);background:var(--muted)}
+  .live.on i{background:var(--up)} .live.off i{background:var(--down)}
+  nav{display:flex;gap:var(--sp-4);max-width:1280px;margin:0 auto;padding:0 var(--sp-16);overflow-x:auto}
+  nav button{min-height:44px;padding:0 var(--sp-12);background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;color:var(--muted);font-weight:500;white-space:nowrap}
+  nav button[aria-current="page"]{color:var(--text);border-bottom-color:var(--gold)}
+
+  main{max-width:1280px;margin:0 auto;padding:var(--sp-32) var(--sp-24) var(--sp-48)}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-16);flex-wrap:wrap;margin-bottom:var(--sp-24)}
+  .head p{margin:var(--sp-4) 0 0}
+
+  /* İki sütun: form + liste */
+  .split{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:var(--sp-32);align-items:start}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:var(--sp-24)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-12)}
+  .total{display:flex;justify-content:space-between;align-items:baseline;padding:var(--sp-16) 0;margin-bottom:var(--sp-16);border-top:1px solid var(--line)}
+  .total b{font-size:var(--fs-24);font-variant-numeric:tabular-nums}
+  .hint{font-size:var(--fs-14);color:var(--muted);margin:calc(-1 * var(--sp-8)) 0 var(--sp-16)}
+
+  /* Rakamlar */
+  .stats{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--sp-32);margin-bottom:var(--sp-32)}
+  .stat small{display:block;font-size:var(--fs-14);color:var(--muted)}
+  .stat b{font-size:var(--fs-20);font-weight:600;font-variant-numeric:tabular-nums}
+  .stat:first-child b{font-size:var(--fs-32);font-family:var(--serif);font-weight:500}
+
+  /* Tablo */
+  .tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);max-height:70vh}
+  table{width:100%;border-collapse:collapse;font-size:var(--fs-14)}
+  th,td{padding:var(--sp-8) var(--sp-12);text-align:left;border-bottom:1px solid var(--line)}
+  th{position:sticky;top:0;background:#F3EEE4;font-weight:600;color:var(--muted);font-size:var(--fs-12);text-transform:uppercase;letter-spacing:.04em;z-index:1}
+  td.name{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#FBF7EF}
+  td.act{white-space:nowrap;text-align:right}
+  td.act .link{min-height:32px;padding:var(--sp-4) var(--sp-8)}
+  .tag{display:inline-block;padding:0 var(--sp-8);border-radius:var(--r-full);background:var(--gold-soft);color:var(--gold);font-size:var(--fs-12);font-weight:600}
+  .low{color:var(--down);font-weight:600}
+  .empty{padding:var(--sp-48) var(--sp-24);text-align:left;color:var(--muted)}
+  .empty b{display:block;color:var(--text);margin-bottom:var(--sp-4)}
+  .tools{display:flex;gap:var(--sp-12);flex-wrap:wrap;margin-bottom:var(--sp-16)}
+  .tools input,.tools select{width:auto;flex:1 1 200px}
+  .toast{position:fixed;left:50%;bottom:var(--sp-24);transform:translateX(-50%);background:var(--text);color:#fff;padding:var(--sp-12) var(--sp-16);border-radius:var(--r);font-size:var(--fs-14);z-index:10}
+  .note{font-size:var(--fs-14);color:var(--muted);max-width:68ch}
+
+  dialog{border:1px solid var(--line);border-radius:var(--r);padding:var(--sp-24);width:min(520px,calc(100vw - 32px));background:var(--panel)}
+  dialog::backdrop{background:rgba(31,27,22,.35)}
+  .dlg-foot{display:flex;justify-content:flex-end;gap:var(--sp-8);margin-top:var(--sp-8)}
+
+  @media (max-width:860px){
+    .split{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr;gap:var(--sp-16)}
+    .stat:first-child{grid-column:1/-1}
+    main{padding:var(--sp-24) var(--sp-16) var(--sp-48)}
+    .top,.rates{padding-left:var(--sp-16);padding-right:var(--sp-16)}
+    .hide-m{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Giriş -->
+<section class="login" id="login">
+  <form id="loginForm" novalidate>
+    <h1>Kocabaş Kuyumculuk</h1>
+    <p class="muted">Stok ve satış programı. Devam etmek için giriş yapın.</p>
+    <div class="field">
+      <label for="u">Kullanıcı adı</label>
+      <input id="u" autocomplete="username" autocapitalize="none" required>
+    </div>
+    <div class="field">
+      <label for="p">Şifre</label>
+      <input id="p" type="password" autocomplete="current-password" required>
+    </div>
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="btn main" style="width:100%">Giriş yap</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+<header>
+  <div class="top">
+    <div class="brand">Kocabaş<span>Stok ve satış</span></div>
+    <div style="display:flex;align-items:center;gap:var(--sp-8)">
+      <span class="live" id="live"><i></i><span>Bağlanıyor</span></span>
+      <button class="link" id="logout">Çıkış</button>
+    </div>
+  </div>
+  <div class="rates" id="rates" aria-label="Harem Altın satış fiyatları"></div>
+  <nav aria-label="Bölümler">
+    <button data-tab="satis" aria-current="page">Satış yap</button>
+    <button data-tab="stok">Stok</button>
+    <button data-tab="gecmis">Satışlar</button>
+    <button data-tab="kur">Kurlar</button>
+    <button data-tab="yedek">Yedek</button>
+  </nav>
+</header>
+
+<main>
+  <!-- SATIŞ -->
+  <section data-page="satis">
+    <div class="head">
+      <div><h2>Satış yap</h2><p class="muted small">Ürünü seçin, fiyat Harem'in güncel kuruyla önerilir. Satış kaydedilince stoktan düşer.</p></div>
+    </div>
+    <div class="split">
+      <form class="box" id="saleForm" novalidate>
+        <div class="field">
+          <label for="sProd">Ürün <span class="req">*</span></label>
+          <select id="sProd"></select>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="sQty">Adet <span class="req">*</span></label><input id="sQty" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+          <div class="field"><label for="sPay">Ödeme</label>
+            <select id="sPay"><option>Nakit</option><option>Kredi kartı</option><option>Havale/EFT</option><option>Altın (takas)</option></select></div>
+        </div>
+        <div class="field">
+          <label for="sPrice">Satış tutarı (₺) <span class="req">*</span></label>
+          <input id="sPrice" inputmode="decimal" placeholder="0,00">
+        </div>
+        <p class="hint" id="sHint">Önerilen fiyat için ürün seçin.</p>
+        <div class="field"><label for="sCust">Müşteri (isteğe bağlı)</label><input id="sCust" autocomplete="off"></div>
+        <div class="field"><label for="sNote">Not</label><input id="sNote" autocomplete="off"></div>
+        <div class="total"><span class="muted">Toplam</span><b id="sTotal">0,00 ₺</b></div>
+        <div class="err" id="saleErr" role="alert"></div>
+        <button class="btn main" id="saleBtn" style="width:100%">Satışı kaydet</button>
+      </form>
+      <div>
+        <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="stat"><small>Bugünkü satış</small><b id="tToday">0 ₺</b></div>
+          <div class="stat"><small>İşlem</small><b id="tCount">0</b></div>
+          <div class="stat"><small>Satılan gram</small><b id="tGram">0</b></div>
+        </div>
+        <h2 style="font-size:var(--fs-20);margin-bottom:var(--sp-12)">Bugünün satışları</h2>
+        <div class="tablewrap" id="todayList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOK -->
+  <section data-page="stok" hidden>
+    <div class="head">
+      <div><h2>Stok</h2><p class="muted small">Değerler Harem has altın fiyatından canlı hesaplanır.</p></div>
+      <button class="btn main" id="addProd">Ürün ekle</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Stok değeri (has fiyatıyla)</small><b id="vVal">—</b></div>
+      <div class="stat"><small>Toplam has</small><b id="vHas">0 gr</b></div>
+      <div class="stat"><small>Toplam gram</small><b id="vGram">0 gr</b></div>
+      <div class="stat"><small>Ürün / adet</small><b id="vCnt">0</b></div>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Ürün adı ya da kod ara" aria-label="Ürün ara">
+      <select id="fCat" aria-label="Kategori"><option value="">Tüm kategoriler</option></select>
+    </div>
+    <div class="tablewrap" id="stockList"></div>
+  </section>
+
+  <!-- GEÇMİŞ -->
+  <section data-page="gecmis" hidden>
+    <div class="head">
+      <div><h2>Satışlar</h2><p class="muted small">Tarih aralığı seçip toplamı görün. İptal edilen satış stoğa geri döner.</p></div>
+      <button class="btn" id="csvBtn">Excel için indir (CSV)</button>
+    </div>
+    <div class="tools">
+      <div class="field" style="margin:0;flex:1 1 160px"><label for="d1">Başlangıç</label><input id="d1" type="date"></div>
+      <div class="field" style="margin:0;flex:1 1 160px"><label for="d2">Bitiş</label><input id="d2" type="date"></div>
+    </div>
+    <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="stat"><small>Ciro</small><b id="hSum">0 ₺</b></div>
+      <div class="stat"><small>İşlem</small><b id="hCnt">0</b></div>
+      <div class="stat"><small>Brüt kâr (alış girilenler)</small><b id="hProfit">—</b></div>
+    </div>
+    <div class="tablewrap" id="histList"></div>
+  </section>
+
+  <!-- KURLAR -->
+  <section data-page="kur" hidden>
+    <div class="head"><div><h2>Kurlar</h2><p class="muted small" id="kurStatus">Harem Altın canlı yayınına bağlanıyor…</p></div></div>
+    <div class="tablewrap" style="max-width:640px"><table>
+      <thead><tr><th>Ürün</th><th class="num">Alış</th><th class="num">Satış</th></tr></thead>
+      <tbody id="kurRows"></tbody>
+    </table></div>
+    <p class="note" style="margin-top:var(--sp-16)">Kaynak: Harem Altın canlı yayını. Fiyatlar saniyeler içinde güncellenir; bağlantı koparsa son alınan fiyat gösterilir.</p>
+  </section>
+
+  <!-- YEDEK -->
+  <section data-page="yedek" hidden>
+    <div class="head"><div><h2>Yedek</h2></div></div>
+    <p class="note">Kayıtlar bu cihazın tarayıcısında saklanır. Tarayıcı verisi silinirse kayıtlar da gider. Haftada bir yedek indirin. Başka bilgisayara geçerken yedeği orada "Yedeği yükle" ile açın.</p>
+    <div class="tools" style="margin-top:var(--sp-24)">
+      <button class="btn main" id="expBtn" style="flex:0 0 auto">Yedeği indir</button>
+      <label class="btn" style="display:inline-flex;align-items:center;flex:0 0 auto">Yedeği yükle<input type="file" id="impFile" accept="application/json" hidden></label>
+    </div>
+    <p class="note" id="lastBackup"></p>
+  </section>
+</main>
+</div>
+
+<!-- Ürün formu -->
+<dialog id="prodDlg">
+  <form id="prodForm" novalidate>
+    <h2 id="prodTitle" style="margin-bottom:var(--sp-24)">Ürün ekle</h2>
+    <div class="field"><label for="pName">Ürün adı <span class="req">*</span></label><input id="pName" placeholder="Örn. 22 ayar burma bilezik"></div>
+    <div class="row2">
+      <div class="field"><label for="pCode">Kod / barkod</label><input id="pCode" autocomplete="off"></div>
+      <div class="field"><label for="pCat">Kategori</label><input id="pCat" list="cats" placeholder="Bilezik"><datalist id="cats"></datalist></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="pType">Tür / ayar <span class="req">*</span></label>
+        <select id="pType">
+          <option value="22">22 ayar</option><option value="18">18 ayar</option><option value="14">14 ayar</option>
+          <option value="24">24 ayar (has)</option><option value="8">8 ayar</option>
+          <option value="CEYREK_YENI">Çeyrek altın</option><option value="YARIM_YENI">Yarım altın</option>
+          <option value="TEK_YENI">Tam altın</option><option value="ATA_YENI">Ata lira</option>
+          <option value="KULCEALTIN">Gram altın (külçe)</option><option value="diger">Diğer (sabit fiyat)</option>
+        </select></div>
+      <div class="field"><label for="pQty">Adet <span class="req">*</span></label><input id="pQty" type="number" min="0" step="1" value="1" inputmode="numeric"></div>
+    </div>
+    <div class="row2" id="gramRow">
+      <div class="field"><label for="pGram">Gram (1 adet) <span class="req">*</span></label><input id="pGram" inputmode="decimal" placeholder="0,00"></div>
+      <div class="field"><label for="pLabor">İşçilik (milyem)</label><input id="pLabor" inputmode="decimal" placeholder="Örn. 0,030"></div>
+    </div>
+    <div class="row2">
+      <div class="field" id="fixRow"><label for="pFix">Satış fiyatı (₺, 1 adet)</label><input id="pFix" inputmode="decimal" placeholder="0,00"></div>
+      <div class="field"><label for="pCost">Alış maliyeti (₺, 1 adet)</label><input id="pCost" inputmode="decimal" placeholder="İsteğe bağlı"></div>
+    </div>
+    <div class="field"><label for="pMin">Az stok uyarısı (adet)</label><input id="pMin" type="number" min="0" step="1" value="1" inputmode="numeric"></div>
+    <div class="err" id="prodErr" role="alert"></div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="prodCancel">Vazgeç</button>
+      <button class="btn main" id="prodSave">Ürünü kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="js/socket.io.min.js"></script>
+<script>
+"use strict";
+/* ---------- yardımcılar ---------- */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const tl2 = new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const tl0 = new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0});
+const g3 = new Intl.NumberFormat('tr-TR',{maximumFractionDigits:3});
+const money = v => (v==null||isNaN(v)) ? '—' : tl2.format(v)+' ₺';
+const money0 = v => (v==null||isNaN(v)) ? '—' : tl0.format(v)+' ₺';
+const parseNum = s => { if (s==null) return NaN; s=String(s).trim().replace(/\s|₺/g,''); if(!s) return NaN;
+  if (s.includes(',')) s = s.replace(/\./g,'').replace(',', '.'); return +s; };
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dTR = t => new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'});
+const hTR = t => new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+const dayKey = t => { const d=new Date(t); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const toast = msg => { const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast.h); toast.h=setTimeout(()=>t.hidden=true,2600); };
+
+/* ---------- giriş ---------- */
+const AUTH = '6992da0cf70bf3c0386d67e5de802ad8c3860cac1f7c9545c2e7f6e6efe6561f'; // sha256("kullanici:sifre")
+async function sha(s){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const u=$('#u').value.trim().toLowerCase(), p=$('#p').value;
+  if(!u||!p){ $('#loginErr').textContent='Kullanıcı adı ve şifreyi yazın.'; return; }
+  if(await sha(u+':'+p)===AUTH){ sessionStorage.setItem('kb_oturum',AUTH); start(); }
+  else { $('#loginErr').textContent='Kullanıcı adı ya da şifre yanlış.'; $('#p').value=''; $('#p').focus(); }
+});
+$('#logout').onclick = () => { sessionStorage.removeItem('kb_oturum'); location.reload(); };
+
+/* ---------- veri ---------- */
+const DB_KEY='kb_stok_v1';
+let db = (()=>{ try{ return JSON.parse(localStorage.getItem(DB_KEY))||null; }catch{ return null; } })() || {urunler:[],satislar:[],sonYedek:null};
+const save = () => localStorage.setItem(DB_KEY, JSON.stringify(db));
+
+/* ---------- kurlar ---------- */
+const MILYEM = {'24':0.995,'22':0.916,'18':0.750,'14':0.585,'8':0.333};
+const SIKKE = {CEYREK_YENI:'Çeyrek altın',YARIM_YENI:'Yarım altın',TEK_YENI:'Tam altın',ATA_YENI:'Ata lira',KULCEALTIN:'Gram altın'};
+const KURLAR = [
+  ['ALTIN','Has altın (gr)'],['KULCEALTIN','Gram altın 24 ayar'],['AYAR22','22 ayar (gr)'],['AYAR14','14 ayar (gr)'],
+  ['CEYREK_YENI','Çeyrek'],['YARIM_YENI','Yarım'],['TEK_YENI','Tam'],['ATA_YENI','Ata lira'],
+  ['USDTRY','Dolar'],['EURTRY','Euro'],['ONS','Ons ($)']
+];
+const SERIT = ['ALTIN','KULCEALTIN','AYAR22','CEYREK_YENI','TEK_YENI','USDTRY','EURTRY'];
+let kur = (()=>{ try{ return JSON.parse(localStorage.getItem('kb_kur'))||{}; }catch{ return {}; } })();
+let kurZaman = +localStorage.getItem('kb_kur_t')||0, canli=false;
+const fiyat = (kod,yon='satis') => kur[kod] ? +kur[kod][yon] : NaN;
+
+$('#rates').innerHTML = SERIT.map(k=>`<div class="rate"><small>${esc(KURLAR.find(x=>x[0]===k)[1])}</small><b data-k="${k}">—</b></div>`).join('');
+$('#kurRows').innerHTML = KURLAR.map(([k,a])=>`<tr><td>${esc(a)}</td><td class="num" data-a="${k}">—</td><td class="num" data-s="${k}">—</td></tr>`).join('');
+
+function kurCiz(dirs){
+  $$('#rates b').forEach(b=>{ const k=b.dataset.k, v=fiyat(k); const t=isNaN(v)?'—':tl2.format(v); if(b.textContent===t) return;
+    b.textContent=t; const d=dirs&&dirs[k]; b.classList.remove('up','down'); if(d==='up'||d==='down'){ b.classList.add(d); setTimeout(()=>b.classList.remove(d),2000);} });
+  $$('#kurRows [data-a]').forEach(td=>td.textContent=isNaN(fiyat(td.dataset.a,'alis'))?'—':tl2.format(fiyat(td.dataset.a,'alis')));
+  $$('#kurRows [data-s]').forEach(td=>td.textContent=isNaN(fiyat(td.dataset.s))?'—':tl2.format(fiyat(td.dataset.s)));
+  const live=$('#live'); live.className='live '+(canli?'on':'off');
+  live.lastElementChild.textContent = canli ? 'Canlı · '+hTR(kurZaman) : (kurZaman ? 'Bağlantı yok · '+hTR(kurZaman)+' fiyatı' : 'Fiyat alınamadı');
+  $('#kurStatus').textContent = canli ? 'Canlı. Son güncelleme '+new Date(kurZaman).toLocaleTimeString('tr-TR')
+    : (kurZaman ? 'Canlı bağlantı yok, yeniden deneniyor. Gösterilen fiyatlar '+dTR(kurZaman)+' '+hTR(kurZaman)+' itibarıyla.' : 'Harem Altın fiyatları şu an alınamıyor. İnternet bağlantısını kontrol edin.');
+}
+let cizSira=null;
+function kurBaglan(){
+  if(typeof io!=='function'){ kurCiz(); return; }
+  const sock = io('wss://hrmsocketonly.haremaltin.com:443',{transports:['websocket'],reconnectionDelayMax:10000});
+  sock.on('price_changed', m=>{
+    if(!m||!m.data) return; const dirs={};
+    for(const k in m.data){ const d=m.data[k]; kur[k]={alis:d.alis,satis:d.satis}; if(d.dir) dirs[k]=d.dir.satis_dir; }
+    kurZaman=Date.now(); canli=true;
+    localStorage.setItem('kb_kur',JSON.stringify(kur)); localStorage.setItem('kb_kur_t',kurZaman);
+    kurCiz(dirs);
+    clearTimeout(cizSira); cizSira=setTimeout(()=>{ oneriGuncelle(false); if(!$('[data-page=stok]').hidden) stokCiz(); },400);
+  });
+  const kop=()=>{ canli=false; kurCiz(); };
+  sock.on('connect_error',kop); sock.on('disconnect',kop);
+  setTimeout(()=>{ if(!canli) kop(); },12000);
+}
+
+/* ---------- ürün hesapları ---------- */
+const sikkeMi = u => u.tur in SIKKE;
+const ayarliMi = u => u.tur in MILYEM;
+function birimFiyat(u){ // önerilen satış fiyatı, 1 adet
+  if(ayarliMi(u)){ const has=fiyat('ALTIN'); return u.gram*(MILYEM[u.tur]+(u.iscilik||0))*has; }
+  if(sikkeMi(u)){ return fiyat(u.tur); }
+  return u.sabit||NaN;
+}
+const hasGram = u => ayarliMi(u) ? u.gram*MILYEM[u.tur] : (u.tur==='KULCEALTIN' ? 0.995 : 0);
+const turAdi = u => ayarliMi(u) ? u.tur+' ayar' : (SIKKE[u.tur]||'Diğer');
+const urunGram = u => ayarliMi(u) ? u.gram : (u.tur==='KULCEALTIN'?1:(u.gram||0));
+
+/* ---------- sekmeler ---------- */
+function sekme(ad){
+  $$('nav button').forEach(b=>b.setAttribute('aria-current', b.dataset.tab===ad?'page':'false'));
+  $$('[data-page]').forEach(s=>s.hidden = s.dataset.page!==ad);
+  ({satis:satisCiz,stok:stokCiz,gecmis:gecmisCiz,yedek:yedekCiz,kur:()=>kurCiz()})[ad]();
+}
+$$('nav button').forEach(b=>b.onclick=()=>sekme(b.dataset.tab));
+
+/* ---------- stok ---------- */
+function stokCiz(){
+  const q=$('#q').value.trim().toLocaleLowerCase('tr'), cat=$('#fCat').value;
+  const cats=[...new Set(db.urunler.map(u=>u.kategori).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+  const cur=$('#fCat').value;
+  $('#fCat').innerHTML='<option value="">Tüm kategoriler</option>'+cats.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
+  $('#cats').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+  let val=0,has=0,gr=0,adet=0;
+  db.urunler.forEach(u=>{ const f=birimFiyat(u); if(!isNaN(f)) val+=f*u.adet; has+=hasGram(u)*u.adet; gr+=urunGram(u)*u.adet; adet+=u.adet; });
+  $('#vVal').textContent=money0(val); $('#vHas').textContent=g3.format(has)+' gr'; $('#vGram').textContent=g3.format(gr)+' gr';
+  $('#vCnt').textContent=db.urunler.length+' / '+adet;
+  const list=db.urunler.filter(u=>(!cat||u.kategori===cat)&&(!q||(u.ad+' '+(u.kod||'')).toLocaleLowerCase('tr').includes(q)));
+  if(!db.urunler.length){ $('#stockList').innerHTML='<div class="empty"><b>Henüz ürün yok.</b>"Ürün ekle" düğmesiyle ilk ürünü girin.</div>'; return; }
+  if(!list.length){ $('#stockList').innerHTML='<div class="empty"><b>Aramaya uyan ürün yok.</b>Aramayı ya da kategoriyi değiştirin.</div>'; return; }
+  $('#stockList').innerHTML=`<table><thead><tr><th>Ürün</th><th class="hide-m">Kod</th><th>Tür</th><th class="num">Gram</th><th class="num">Adet</th><th class="num">Güncel fiyat</th><th class="num hide-m">Toplam</th><th></th></tr></thead><tbody>${
+    list.map(u=>{ const f=birimFiyat(u); return `<tr>
+      <td class="name" title="${esc(u.ad)}">${esc(u.ad)}${u.kategori?`<div class="muted small">${esc(u.kategori)}</div>`:''}</td>
+      <td class="hide-m">${esc(u.kod||'—')}</td><td><span class="tag">${esc(turAdi(u))}</span></td>
+      <td class="num">${urunGram(u)?g3.format(urunGram(u)):'—'}</td>
+      <td class="num ${u.adet<=(u.min??1)?'low':''}">${u.adet}</td>
+      <td class="num">${money(f)}</td><td class="num hide-m">${money0(f*u.adet)}</td>
+      <td class="act"><button class="link" data-ed="${u.id}">Düzenle</button><button class="link danger" data-del="${u.id}">Sil</button></td></tr>`; }).join('')
+  }</tbody></table>`;
+}
+$('#q').oninput=stokCiz; $('#fCat').onchange=stokCiz;
+$('#stockList').addEventListener('click',e=>{
+  const ed=e.target.dataset.ed, del=e.target.dataset.del;
+  if(ed) urunAc(db.urunler.find(u=>u.id===ed));
+  if(del){ const u=db.urunler.find(x=>x.id===del); if(confirm(`"${u.ad}" stoktan silinsin mi? Geçmiş satışlar kalır.`)){ db.urunler=db.urunler.filter(x=>x.id!==del); save(); stokCiz(); toast('Ürün silindi'); } }
+});
+
+/* ürün diyaloğu */
+let duzenlenen=null;
+function turAlanlari(){ const t=$('#pType').value; $('#gramRow').hidden=!(t in MILYEM); $('#fixRow').hidden=t!=='diger'; }
+$('#pType').onchange=turAlanlari;
+function urunAc(u){
+  duzenlenen=u||null; $('#prodTitle').textContent=u?'Ürünü düzenle':'Ürün ekle'; $('#prodErr').textContent='';
+  $('#pName').value=u?.ad||''; $('#pCode').value=u?.kod||''; $('#pCat').value=u?.kategori||'';
+  $('#pType').value=u?.tur||'22'; $('#pQty').value=u?.adet??1;
+  $('#pGram').value=u?.gram?String(u.gram).replace('.',','):''; $('#pLabor').value=u?.iscilik?String(u.iscilik).replace('.',','):'';
+  $('#pFix').value=u?.sabit?String(u.sabit).replace('.',','):''; $('#pCost').value=u?.maliyet?String(u.maliyet).replace('.',','):'';
+  $('#pMin').value=u?.min??1; turAlanlari(); stokCiz(); $('#prodDlg').showModal(); $('#pName').focus();
+}
+$('#addProd').onclick=()=>urunAc();
+$('#prodCancel').onclick=()=>$('#prodDlg').close();
+$('#prodForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=$('#pType').value, ad=$('#pName').value.trim(), adet=parseInt($('#pQty').value,10);
+  const gram=parseNum($('#pGram').value), isc=parseNum($('#pLabor').value), sabit=parseNum($('#pFix').value), mal=parseNum($('#pCost').value);
+  const hata = !ad ? 'Ürün adını yazın.' : (isNaN(adet)||adet<0) ? 'Adet 0 ya da daha büyük olmalı.'
+    : (t in MILYEM && !(gram>0)) ? 'Gramı yazın (örn. 12,45).' : (t in MILYEM && !isNaN(isc) && (isc<0||isc>1)) ? 'İşçilik milyem olarak yazılır (örn. 0,030).'
+    : (t==='diger' && !(sabit>0)) ? 'Sabit fiyatlı üründe satış fiyatını yazın.' : '';
+  if(hata){ $('#prodErr').textContent=hata; return; }
+  const kayit={ad,kod:$('#pCode').value.trim(),kategori:$('#pCat').value.trim(),tur:t,adet,
+    gram:t in MILYEM?gram:0, iscilik:t in MILYEM&&!isNaN(isc)?isc:0, sabit:t==='diger'?sabit:0,
+    maliyet:isNaN(mal)?0:mal, min:parseInt($('#pMin').value,10)||0};
+  if(duzenlenen) Object.assign(duzenlenen,kayit); else db.urunler.unshift({id:uid(),eklendi:Date.now(),...kayit});
+  save(); $('#prodDlg').close(); stokCiz(); satisListe(); toast(duzenlenen?'Ürün güncellendi':'Ürün eklendi');
+});
+
+/* ---------- satış ---------- */
+let fiyatElle=false;
+function satisListe(){
+  const sec=$('#sProd').value, var_=db.urunler.filter(u=>u.adet>0);
+  $('#sProd').innerHTML = var_.length ? '<option value="">Ürün seçin</option>'+var_.map(u=>`<option value="${u.id}" ${u.id===sec?'selected':''}>${esc(u.ad)}${u.kod?' · '+esc(u.kod):''} (${u.adet} adet)</option>`).join('')
+    : '<option value="">Stokta ürün yok, önce Stok bölümünden ekleyin</option>';
+  $('#saleBtn').disabled=!var_.length;
+}
+function oneriGuncelle(zorla){
+  const u=db.urunler.find(x=>x.id===$('#sProd').value), n=parseInt($('#sQty').value,10)||0;
+  if(!u){ $('#sHint').textContent='Önerilen fiyat için ürün seçin.'; if(zorla) $('#sPrice').value=''; return toplam(); }
+  const f=birimFiyat(u);
+  if(isNaN(f)) $('#sHint').textContent='Kur alınamadı, fiyatı elle yazın.';
+  else {
+    $('#sHint').textContent = ayarliMi(u) ? `Öneri: ${g3.format(u.gram)} gr × (${MILYEM[u.tur]} + ${u.iscilik||0} işçilik) × has ${tl2.format(fiyat('ALTIN'))} ₺ = ${money(f)} / adet`
+      : `Öneri: ${money(f)} / adet (${sikkeMi(u)?'Harem satış':'sabit fiyat'})`;
+    if(zorla||!fiyatElle) $('#sPrice').value=tl2.format(f*n);
+  }
+  toplam();
+}
+const toplam = () => { const v=parseNum($('#sPrice').value); $('#sTotal').textContent=isNaN(v)?'0,00 ₺':money(v); };
+$('#sProd').onchange=()=>{ fiyatElle=false; oneriGuncelle(true); };
+$('#sQty').oninput=()=>oneriGuncelle(!fiyatElle);
+$('#sPrice').oninput=()=>{ fiyatElle=true; toplam(); };
+$('#saleForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const u=db.urunler.find(x=>x.id===$('#sProd').value), n=parseInt($('#sQty').value,10), tutar=parseNum($('#sPrice').value);
+  const hata=!u?'Ürün seçin.':(!(n>0))?'Adet en az 1 olmalı.':(n>u.adet)?`Stokta yalnız ${u.adet} adet var.`:(!(tutar>0))?'Satış tutarını yazın.':'';
+  if(hata){ $('#saleErr').textContent=hata; return; }
+  $('#saleErr').textContent='';
+  u.adet-=n;
+  db.satislar.unshift({id:uid(),t:Date.now(),urunId:u.id,ad:u.ad,kod:u.kod,tur:turAdi(u),adet:n,gram:urunGram(u)*n,tutar,
+    maliyet:u.maliyet?u.maliyet*n:0,odeme:$('#sPay').value,musteri:$('#sCust').value.trim(),not:$('#sNote').value.trim(),
+    has:fiyat('ALTIN')||null});
+  save(); toast(`Satış kaydedildi: ${money(tutar)}`);
+  $('#sQty').value=1; $('#sCust').value=''; $('#sNote').value=''; $('#sPrice').value=''; fiyatElle=false;
+  $('#sProd').value=''; satisCiz();
+});
+function satisTablo(list,iptal){
+  if(!list.length) return '<div class="empty"><b>Henüz satış yok.</b>Soldaki formdan satış girildiğinde burada görünür.</div>';
+  return `<table><thead><tr><th>${iptal==='tarih'?'Tarih':'Saat'}</th><th>Ürün</th><th class="num">Adet</th><th class="num hide-m">Gram</th><th class="hide-m">Ödeme</th><th class="hide-m">Müşteri</th><th class="num">Tutar</th><th></th></tr></thead><tbody>${
+    list.map(s=>`<tr><td class="num" style="text-align:left">${iptal==='tarih'?dTR(s.t)+' ':''}${hTR(s.t)}</td>
+      <td class="name" title="${esc(s.ad+(s.not?' — '+s.not:''))}">${esc(s.ad)}</td><td class="num">${s.adet}</td>
+      <td class="num hide-m">${s.gram?g3.format(s.gram):'—'}</td><td class="hide-m">${esc(s.odeme)}</td><td class="name hide-m">${esc(s.musteri||'—')}</td>
+      <td class="num"><b>${money(s.tutar)}</b></td><td class="act"><button class="link danger" data-iptal="${s.id}">İptal</button></td></tr>`).join('')}</tbody></table>`;
+}
+function satisCiz(){
+  satisListe(); oneriGuncelle(false);
+  const bug=dayKey(Date.now()), l=db.satislar.filter(s=>dayKey(s.t)===bug);
+  $('#tToday').textContent=money0(l.reduce((a,s)=>a+s.tutar,0)); $('#tCount').textContent=l.length;
+  $('#tGram').textContent=g3.format(l.reduce((a,s)=>a+(s.gram||0),0))+' gr';
+  $('#todayList').innerHTML=satisTablo(l);
+}
+function iptalEt(id){
+  const s=db.satislar.find(x=>x.id===id); if(!s||!confirm(`${s.ad} satışı (${money(s.tutar)}) iptal edilsin mi? Ürün stoğa geri eklenir.`)) return;
+  const u=db.urunler.find(x=>x.id===s.urunId); if(u) u.adet+=s.adet;
+  db.satislar=db.satislar.filter(x=>x.id!==id); save(); toast('Satış iptal edildi, stok geri eklendi');
+  satisCiz(); if(!$('[data-page=gecmis]').hidden) gecmisCiz();
+}
+$('#todayList').addEventListener('click',e=>e.target.dataset.iptal&&iptalEt(e.target.dataset.iptal));
+$('#histList').addEventListener('click',e=>e.target.dataset.iptal&&iptalEt(e.target.dataset.iptal));
+
+/* ---------- geçmiş ---------- */
+function aralik(){ const a=$('#d1').value, b=$('#d2').value; return db.satislar.filter(s=>{ const k=dayKey(s.t); return (!a||k>=a)&&(!b||k<=b); }); }
+function gecmisCiz(){
+  if(!$('#d1').value){ const d=new Date(); d.setDate(1); $('#d1').value=dayKey(d); $('#d2').value=dayKey(Date.now()); }
+  const l=aralik(), sum=l.reduce((a,s)=>a+s.tutar,0), mal=l.filter(s=>s.maliyet);
+  $('#hSum').textContent=money0(sum); $('#hCnt').textContent=l.length;
+  $('#hProfit').textContent=mal.length?money0(mal.reduce((a,s)=>a+s.tutar-s.maliyet,0)):'—';
+  $('#histList').innerHTML=l.length?satisTablo(l,'tarih'):'<div class="empty"><b>Bu tarihlerde satış yok.</b>Tarih aralığını genişletin.</div>';
+}
+$('#d1').onchange=gecmisCiz; $('#d2').onchange=gecmisCiz;
+function indir(ad,icerik,tip){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([icerik],{type:tip})); a.download=ad; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+$('#csvBtn').onclick=()=>{
+  const l=aralik(); if(!l.length){ toast('İndirilecek satış yok'); return; }
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"', n=v=>String(v??'').replace('.',',');
+  const rows=[['Tarih','Saat','Ürün','Kod','Tür','Adet','Gram','Tutar','Maliyet','Ödeme','Müşteri','Not'],
+    ...l.map(s=>[dTR(s.t),hTR(s.t),s.ad,s.kod,s.tur,s.adet,n(s.gram),n(s.tutar.toFixed(2)),n((s.maliyet||0).toFixed(2)),s.odeme,s.musteri,s.not])];
+  indir(`kocabas-satislar-${$('#d1').value}_${$('#d2').value}.csv`,'﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+};
+
+/* ---------- yedek ---------- */
+function yedekCiz(){ $('#lastBackup').textContent = db.sonYedek ? 'Son yedek: '+dTR(db.sonYedek)+' '+hTR(db.sonYedek) : 'Henüz yedek alınmadı.'; }
+$('#expBtn').onclick=()=>{ db.sonYedek=Date.now(); save(); indir(`kocabas-yedek-${dayKey(Date.now())}.json`,JSON.stringify(db,null,1),'application/json'); yedekCiz(); };
+$('#impFile').onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{ const d=JSON.parse(await f.text()); if(!Array.isArray(d.urunler)||!Array.isArray(d.satislar)) throw 0;
+    if(!confirm(`Yedekte ${d.urunler.length} ürün ve ${d.satislar.length} satış var. Bu cihazdaki kayıtların yerine geçsin mi?`)) return;
+    db=d; save(); toast('Yedek yüklendi'); yedekCiz(); satisListe();
+  }catch{ toast('Bu dosya geçerli bir yedek değil'); }
+  e.target.value='';
+};
+
+/* ---------- başlat ---------- */
+let basladi=false;
+function start(){ if(basladi) return; basladi=true; $('#login').hidden=true; $('#app').hidden=false; kurCiz(); kurBaglan(); sekme('satis'); }
+if(sessionStorage.getItem('kb_oturum')===AUTH) start(); else $('#u').focus();
+</script>
+</body>
+</html>
